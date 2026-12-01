@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PHISHGUARD - alat pemeriksaan awal tautan dan edukasi phishing untuk mahasiswa.">
+  <title>PHISHGUARD – Phishing Link Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="PHISHGUARD Beranda"><span class="brand-icon">◇</span> PHISHGUARD</a>
+    <nav>
+      <a href="#beranda">Pemeriksa Link</a>
+      <a href="#indikator">Indikator</a>
+      <a href="#riwayat">Riwayat</a>
+      <a href="#edukasi">Edukasi</a>
+    </nav>
+    <a class="nav-cta" href="#pemeriksa">Periksa Tautan</a>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <p class="eyebrow">◈ Sistem Deteksi Tautan Phishing untuk Mahasiswa</p>
+        <h1>Protect Yourself<br>from Phishing</h1>
+        <p class="intro">Tautan phishing dapat menyamar sebagai portal akademik, pengumuman beasiswa, atau layanan resmi. Periksa struktur tautan sebelum mengaksesnya.</p>
+        <div class="checker" id="pemeriksa">
+          <label for="urlInput">Masukkan URL atau tautan yang ingin diperiksa</label>
+          <div class="input-row">
+            <input id="urlInput" type="text" placeholder="Contoh: https://siakad.kampus.ac.id/login" autocomplete="off">
+            <button id="checkBtn">◈ Periksa Link</button>
+          </div>
+          <p class="hint">Pemeriksaan dilakukan secara lokal berdasarkan aturan URL. Website tujuan tidak dibuka.</p>
+          <div class="quick-tests">
+            <span>Uji cepat:</span>
+            <button class="sample" data-url="https://siakad.unesa.ac.id/">Portal Akademik</button>
+            <button class="sample" data-url="http://bit.ly/verifikasi-akun">Shortlink</button>
+            <button class="sample" data-url="http://unesa-login.example.com/verify">Domain Tiruan</button>
+            <button class="sample" data-url="http://192.168.1.10/login@secure">IP & Simbol</button>
+          </div>
+          <p id="inputError" class="error" role="alert"></p>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="panel-top"><span>Proteksi Tautan</span><span class="cyan">RULE-BASED</span></div>
+        <div class="shield" aria-hidden="true">✓</div>
+        <h3 id="panelTitle">Siap memeriksa tautan Anda</h3>
+        <p id="panelText">Mengevaluasi domain, protokol, karakter, dan pola URL berdasarkan aturan yang tersedia.</p>
+        <div class="panel-stats"><div><small>Metode</small><b>Analisis Aturan</b></div><div><small>Privasi</small><b>Proses Lokal</b></div></div>
+      </aside>
+      <div class="hero-foot"><div><b>8 Aturan</b><span>Indikator struktural URL</span></div><div><b>Lokal & Aman</b><span>Tautan tidak dibuka otomatis</span></div><div><b>Analisis URL</b><span>Pemeriksaan karakteristik tautan</span></div><div><b>Edukasi</b><span>Panduan literasi mahasiswa</span></div></div>
+    </section>
+
+    <section class="section" id="hasilSection" hidden>
+      <div class="section-heading"><p class="eyebrow">HASIL PEMERIKSAAN</p><h2>Ringkasan Analisis URL</h2></div>
+      <div id="resultCard" class="result-card"></div>
+    </section>
+
+    <section class="section light-section" id="indikator">
+      <div class="section-heading"><p class="eyebrow">DASAR PEMERIKSAAN</p><h2>Indikator yang Diperiksa Sistem</h2><p>PHISHGUARD menerapkan analisis berbasis aturan (*rule-based detection*) pada karakteristik URL. Indikator merupakan sinyal awal, bukan bukti mutlak bahwa sebuah situs berbahaya.</p></div>
+      <div class="indicator-grid" id="indicatorGrid"></div>
+    </section>
+
+    <section class="section" id="riwayat">
+      <div class="section-heading row-heading"><div><p class="eyebrow">DOKUMENTASI</p><h2>Riwayat Pemeriksaan</h2><p>Riwayat disimpan pada penyimpanan lokal browser yang sedang digunakan.</p></div><div class="history-actions"><button class="secondary" id="csvBtn">↓ Unduh CSV</button><button class="danger" id="clearBtn">Hapus Semua</button></div></div>
+      <div class="history-tools"><div class="filters"><button class="filter active" data-filter="Semua">Semua</button><button class="filter" data-filter="Aman">Aman</button><button class="filter" data-filter="Mencurigakan">Mencurigakan</button><button class="filter" data-filter="Phishing">Phishing</button></div><input id="searchHistory" placeholder="Cari URL atau domain..."></div>
+      <div class="table-wrap"><table><thead><tr><th>Tautan / Domain</th><th>Status</th><th>Indikator</th><th>Waktu</th><th>Aksi</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+      <p id="emptyHistory" class="empty">Belum ada riwayat pemeriksaan.</p>
+    </section>
+
+    <section class="section light-section" id="edukasi">
+      <div class="section-heading"><p class="eyebrow">TINGKATKAN KEWASPADAAN</p><h2>Edukasi Phishing</h2><p>Kenali ciri-ciri tautan yang perlu diperiksa lebih lanjut dan terapkan kebiasaan digital yang aman.</p></div>
+      <div class="education-grid">
+        <article class="edu-card"><span>01</span><h3>Periksa nama domain</h3><p>Perhatikan ejaan domain. Penambahan atau penggantian huruf dapat membuat alamat terlihat mirip dengan situs resmi.</p></article>
+        <article class="edu-card"><span>02</span><h3>Waspadai pesan mendesak</h3><p>Pesan yang mendesak pengguna untuk segera login, mengklaim hadiah, atau memverifikasi akun perlu diperiksa sumbernya.</p></article>
+        <article class="edu-card"><span>03</span><h3>Jangan bagikan kode rahasia</h3><p>Jangan memberikan kata sandi, PIN, atau kode OTP melalui tautan atau formulir yang tidak dapat dipastikan keasliannya.</p></article>
+        <article class="edu-card"><span>04</span><h3>Verifikasi melalui kanal resmi</h3><p>Jika menerima tautan beasiswa atau informasi kampus, buka situs resmi secara mandiri atau hubungi pihak terkait.</p></article>
+      </div>
+      <div class="notice"><b>Catatan penting</b><p>PHISHGUARD hanya menganalisis pola URL berdasarkan aturan yang ditanamkan. Status “Aman” bukan jaminan bahwa situs bebas dari phishing. Selalu verifikasi alamat dan pengirim melalui sumber resmi.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#beranda"><span class="brand-icon">◇</span> PHISHGUARD</a><p>Alat pemeriksaan awal tautan dan edukasi keamanan digital untuk mahasiswa.</p><small>PHISHGUARD – Phishing Link Detector | Proyek Literasi Digital 2026</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
